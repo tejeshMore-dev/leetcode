@@ -1,19 +1,18 @@
 class Solution:
-    def minGroups(self, intervals: List[List[int]]) -> int:
-        events = []
-
+    def minGroups(self, intervals: list[list[int]]) -> int:
+        events = defaultdict(int)
         for start, end in intervals:
-            events.append((start, 1))
-            events.append((end + 1, -1))
-
-        events.sort()
-
-        intersections = 0
-        max_intersections = 0
-
-        for _, change in events:
-            intersections += change
-
-            max_intersections = max(max_intersections, intersections)    
+            events[start] += 1
+            events[end+1] -= 1
         
-        return max_intersections
+        total_active = 0
+        max_active = 0
+        sorted_evets = dict(sorted(events.items()))
+        for _, count in sorted_evets.items():
+            total_active += count
+
+            max_active = max(total_active, max_active)
+
+        return max_active
+
+        
