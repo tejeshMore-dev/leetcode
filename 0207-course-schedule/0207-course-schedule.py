@@ -1,26 +1,34 @@
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        graph = [ [] for _ in range(numCourses) ]
-        indegree = [0] * numCourses
+        graph: dict[int, list[int]] = defaultdict(list)
+        indegree: list[int] = [0] * numCourses
 
-        for course, prerequisite in prerequisites:
-            graph[prerequisite].append(course)
-            indegree[course] += 1
+        for u, v in prerequisites:
+            graph[v].append(u)
+            indegree[u] += 1
         
-        queue = deque()
-        for course in range(numCourses):
-            if indegree[course] == 0:
-                queue.append(course)
-        
-        visited = 0
-        while queue:
-            prerequisite = queue.popleft()
-            visited += 1
+        zero_indegree_queue = deque()
+        zero_indegree_nodes = 0
+        for node in range(numCourses):
+            if indegree[node] == 0:
+                zero_indegree_queue.append(node)
 
-            for course in graph[prerequisite]:
-                indegree[course] -= 1
+        zero_indegree_nodes += len(zero_indegree_queue)
+        while zero_indegree_queue:
+            node = zero_indegree_queue.popleft()
 
-                if indegree[course] == 0:
-                    queue.append(course)
+            for nei in graph[node]:
+                indegree[nei] -= 1
+
+                if indegree[nei] == 0:
+                    zero_indegree_queue.append(nei)
+                    zero_indegree_nodes += 1
         
-        return visited == numCourses
+        return zero_indegree_nodes == numCourses
+        
+        
+        
+
+
+
+        
