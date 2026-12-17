@@ -5,13 +5,12 @@ class Solution:
             events[start] += 1
             events[end+1] -= 1
         
-        total_active = 0
+        active = 0
         max_active = 0
-        sorted_evets = dict(sorted(events.items()))
-        for _, count in sorted_evets.items():
-            total_active += count
+        for _, count in sorted(events.items()):
+            active += count
 
-            max_active = max(total_active, max_active)
+            max_active = max(active, max_active)
 
         return max_active
 
