@@ -1,31 +1,22 @@
-from collections import defaultdict
-
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        """
-        Time Complexity: O(n)
-        Space Complexity: O(n)
-        """
-        
-        s_counter = defaultdict(int)
-        l = 0
-        ans = 0
+        counter: dict[str, int] = defaultdict(int)
+        left: int = 0
+        N: int = len(s)
+        ans: int = 1
 
-        for r in range(len(s)):
-            char = s[r]
-            s_counter[char] += 1
+        if N <= 1:
+            return N
 
-            while s_counter[char] > 1 and l <= r:
-                s_counter[s[l]] -= 1
-                l += 1
-                
-            ans = max(ans, r - l + 1)
-        
+        for right in range(N):
+            char = s[right]
+            counter[char] += 1
+
+            while left <= right and counter[char] > 1:
+                del_char = s[left]
+                counter[del_char] -= 1
+                left += 1
+
+            ans = max(ans, right - left + 1)
+
         return ans
-            
-
-            
-
-
-
-        
