@@ -4,12 +4,7 @@ class Solution:
 
     @staticmethod
     def _get_hash_key(word: str) -> tuple:
-        key = [0] * 26
-
-        for char in word:
-            key[ ord(char) - ord('a') ] += 1
-        
-        return tuple(key)
+        return frozenset(Counter(word).items())
 
 
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
