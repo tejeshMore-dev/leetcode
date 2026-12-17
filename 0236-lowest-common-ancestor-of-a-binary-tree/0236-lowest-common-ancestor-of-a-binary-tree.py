@@ -11,15 +11,17 @@ class Solution:
             if not node:
                 return None
             
-            if node.val == p.val or node.val == q.val:
+            if node == p or node == q:
                 return node
             
             left = helper(node.left)
             right = helper(node.right)
 
-            if left and right:
+            if left and not right:
+                return left
+            elif not left and right:
+                return right
+            elif left and right:
                 return node
-            
-            return left or right
 
         return helper(root)
