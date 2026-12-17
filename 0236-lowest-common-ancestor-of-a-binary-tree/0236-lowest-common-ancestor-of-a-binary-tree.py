@@ -17,11 +17,8 @@ class Solution:
             left = helper(node.left)
             right = helper(node.right)
 
-            if left and not right:
-                return left
-            elif not left and right:
-                return right
-            elif left and right:
+            if left and right:
                 return node
+            return left or right
 
         return helper(root)
