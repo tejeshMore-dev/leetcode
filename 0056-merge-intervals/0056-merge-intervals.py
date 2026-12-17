@@ -1,22 +1,21 @@
 class Solution:
-    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
-        '''
-        TC: O(n logn)
-        SC: O(n)
-        '''
+    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
+        intervals.sort(key= lambda x: x[0])
+        N: int = len(intervals)
+        ans: list = []
 
-        if len(intervals) < 2:
-            return intervals
+        if N == 0:
+            return ans
 
-        intervals.sort(key = lambda x: x[0]) # O(n log n)
-        ans = []
         ans.append(intervals[0])
 
-        for start, end in intervals[1:]: # O(n)
-            if start <= ans[-1][1]:
-                ans[-1][1] = max(ans[-1][1], end)
+        for i in range(1, N):
+            start, end = intervals[i]
+            l_start, l_end = ans[-1]
+           
+            if start <= l_end:
+                ans[-1][1] = max(l_end, end)
             else:
-                ans.append([start, end])
-            
+                ans.append([start, end]) 
         
         return ans
